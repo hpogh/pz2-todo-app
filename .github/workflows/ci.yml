@@ -43,24 +43,12 @@ jobs:
       - name: Build and test
         run: ./gradlew --no-daemon clean build
 
-      - name: Create GitHub Release
-        id: create_release
-        uses: actions/create-release@v1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Create GitHub Release and upload JAR
+        uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.get_version.outputs.VERSION }}
-          release_name: Release v${{ steps.get_version.outputs.VERSION }}
+          name: Release v${{ steps.get_version.outputs.VERSION }}
           body: Automated release for version ${{ steps.get_version.outputs.VERSION }}
+          files: build/libs/todo-app-${{ steps.get_version.outputs.VERSION }}.jar
           draft: false
           prerelease: false
-
-      - name: Upload JAR to Release
-        uses: actions/upload-release-asset@v1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          upload_url: ${{ steps.create_release.outputs.upload_url }}
-          asset_path: build/libs/todo-app-${{ steps.get_version.outputs.VERSION }}.jar
-          asset_name: todo-app-${{ steps.get_version.outputs.VERSION }}.jar
-          asset_content_type: application/java-archive
