@@ -50,4 +50,48 @@ class TodoListTest {
 
         assertEquals(1, todoList.size());
     }
+
+    @Test
+    void markDoneMarksTaskAndChecksIndex() {
+        TodoList todoList = new TodoList();
+        todoList.add("task");
+
+        assertTrue(todoList.markDone(0));
+        assertTrue(todoList.getItems().get(0).isCompleted());
+        assertFalse(todoList.markDone(5));
+    }
+
+    @Test
+    void clearRemovesAllTasks() {
+        TodoList todoList = new TodoList();
+        todoList.add("a");
+        todoList.add("b");
+
+        todoList.clear();
+
+        assertEquals(0, todoList.size());
+        assertTrue(todoList.getAll().isEmpty());
+    }
+
+    @Test
+    void searchFindsBySubstringIgnoringCase() {
+        TodoList todoList = new TodoList();
+        todoList.add("Buy milk");
+        todoList.add("Read book");
+
+        List<TodoItem> found = todoList.search("MILK");
+
+        assertEquals(1, found.size());
+        assertEquals("Buy milk", found.get(0).getText());
+    }
+
+    @Test
+    void searchReturnsEmptyForUnknownOrBlankQuery() {
+        TodoList todoList = new TodoList();
+        todoList.add("task");
+
+        assertTrue(todoList.search("xyz").isEmpty());
+        assertTrue(todoList.search(null).isEmpty());
+        assertTrue(todoList.search("   ").isEmpty());
+    }
 }
