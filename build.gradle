@@ -6,7 +6,7 @@ plugins {
 }
 
 group = 'org.example'
-version = findProperty('version') ?: '1.0.0'
+version = findProperty('version') ?: '1.0.1'
 
 java {
     sourceCompatibility = JavaVersion.VERSION_17

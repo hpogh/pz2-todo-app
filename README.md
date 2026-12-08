@@ -86,7 +86,7 @@ $env:Path = "$env:JAVA_HOME\bin;$env:Path"
 .\gradlew.bat run
 
 # Или запуск готового JAR
-java -jar build\libs\todo-app-1.0.0.jar
+java -jar build\libs\todo-app-1.0.1.jar
 ```
 
 Через `cmd.exe`:
@@ -185,7 +185,7 @@ version=1.0.1
 
 - Ссылку на GitHub-репозиторий.
 - Скриншот вкладки **Actions** с зелёным workflow `CI / Build & Release`.
-- Скриншот **Releases** с тегом `v1.0.0` и прикреплённым `.jar`.
+- Скриншот **Releases** с тегом `v1.0.1` и прикреплённым `.jar`.
 - Скриншот вкладки **Packages** с Maven-артефактом `todo-app`.
 - Скриншот **Pull Request** и графа коммитов (GitHub Flow).
 - Скриншоты локального запуска: `gradlew build`, `gradlew run`, вывод команд.
